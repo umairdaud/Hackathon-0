@@ -1,0 +1,35 @@
+# AI Employee Scheduled Tasks
+# Last updated: 2026-03-26
+# Silver Tier - Cron/Scheduler Implementation
+
+# =============================================================================
+# Daily Briefing - Every day at 8:00 AM
+# Creates a daily briefing task for Claude to process
+# =============================================================================
+0 8 * * * cd "/mnt/d/Q4 - Updated/Hackathons/Hackathon 0/Hackathon 0/ai_employee_project" && /home/dell/.local/bin/uv run python scheduled_tasks.py daily_briefing >> /tmp/ai_employee/daily.log 2>&1
+
+# =============================================================================
+# Weekly Business Audit - Every Sunday at 11:00 PM
+# Triggers the "Monday Morning CEO Briefing" generation
+# =============================================================================
+0 23 * * 0 cd "/mnt/d/Q4 - Updated/Hackathons/Hackathon 0/Hackathon 0/ai_employee_project" && /home/dell/.local/bin/uv run python scheduled_tasks.py weekly_audit >> /tmp/ai_employee/weekly.log 2>&1
+
+# =============================================================================
+# System Health Check - Every 2 hours
+# Monitors if watchers and daemons are running
+# =============================================================================
+0 */2 * * * cd "/mnt/d/Q4 - Updated/Hackathons/Hackathon 0/Hackathon 0/ai_employee_project" && /home/dell/.local/bin/uv run python scheduled_tasks.py health_check >> /tmp/ai_employee/health.log 2>&1
+
+# =============================================================================
+# Watcher Process Monitor - Every 5 minutes
+# Uses daemon_manager.py to check and restart failed watchers
+# =============================================================================
+*/5 * * * * cd "/mnt/d/Q4 - Updated/Hackathons/Hackathon 0/Hackathon 0/ai_employee_project" && /home/dell/.local/bin/uv run python extras/daemon_manager.py check >> /tmp/ai_employee/daemon.log 2>&1
+
+# =============================================================================
+# Notes
+# =============================================================================
+# - Logs stored in /tmp/ai_employee/ (adjust to /var/log/ai_employee/ in production)
+# - All commands use absolute paths for uv
+# - Cron runs in user context (no sudo needed)
+# - Each job logs to separate file for debugging

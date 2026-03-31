@@ -1,0 +1,2 @@
+- [Vault Processing Workflow](vault_processing_workflow.md) — Silver tier workflow validated and operational
+- [Silver Tier Status](silver_tier_status.md) — System running at Silver Tier v0.2-silver

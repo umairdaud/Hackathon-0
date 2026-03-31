@@ -1,0 +1,38 @@
+[
+  {
+    "timestamp": "2026-03-31T20:39:00Z",
+    "action_type": "task_completed",
+    "actor": "claude_code",
+    "target": "FILE_test.md",
+    "parameters": {
+      "task_type": "SIMPLE",
+      "source": "filesystem",
+      "questions_answered": 2,
+      "topics": ["python", "arithmetic"]
+    },
+    "approval_status": "none",
+    "approved_by": null,
+    "result": "success",
+    "original_task": "FILE_test.md",
+    "output_file": "RESULT_FILE_test.md"
+  },
+  {
+    "timestamp": "2026-03-31T23:08:33Z",
+    "action_type": "approval_created",
+    "actor": "claude_code",
+    "target": "FILE_email_20260331_224500_test001.md",
+    "parameters": {
+      "task_type": "SENSITIVE",
+      "output_file": "Pending_Approval/APPROVAL_20260331_230602.md",
+      "platform": "Gmail",
+      "action": "email_reply",
+      "risk_level": "medium",
+      "risk_score": 4,
+      "tier_required": "silver"
+    },
+    "approval_status": "pending",
+    "approved_by": "n/a",
+    "result": "success",
+    "error": null
+  }
+]
